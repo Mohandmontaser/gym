@@ -76,6 +76,7 @@ import { WorkoutProgressService } from '../../services/workout-progress.service'
           <!-- Info Button (opens exercise page) -->
           <a 
             [routerLink]="['/exercise', exercise.id]" 
+            [queryParams]="{ dayId: dayId }"
             class="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100 border border-[#E5E7EB] active:scale-95 transition-all"
             title="شرح التمرين"
             aria-label="شرح التمرين">

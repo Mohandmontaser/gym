@@ -130,10 +130,15 @@ export const EXERCISE_IMAGE_MAP: Record<string, ExerciseImageMapping> = {
     name: 'Dumbbell Bench Press',
     images: ['/images/exercises/flat-dumbbell-press/0.jpg', '/images/exercises/flat-dumbbell-press/1.jpg']
   },
-  'dips': {
-    dbId: 'Dips_-_Chest_Version',
-    name: 'Dips - Chest Version',
-    images: ['/images/exercises/dips/0.jpg', '/images/exercises/dips/1.jpg']
+  'incline-barbell-press': {
+    dbId: 'Barbell_Incline_Bench_Press_-_Medium_Grip',
+    name: 'Barbell Incline Bench Press - Medium Grip',
+    images: ['/images/exercises/incline-barbell-press/0.jpg', '/images/exercises/incline-barbell-press/1.jpg']
+  },
+  'decline-cable-press': {
+    dbId: 'Cable_Chest_Press',
+    name: 'Cable Chest Press',
+    images: ['/images/exercises/decline-cable-press/0.jpg', '/images/exercises/decline-cable-press/1.jpg']
   },
   'cable-lateral-raise': {
     dbId: 'Cable_Seated_Lateral_Raise',
@@ -165,10 +170,15 @@ export const EXERCISE_IMAGE_MAP: Record<string, ExerciseImageMapping> = {
     name: 'Ab Roller',
     images: ['/images/exercises/ab-wheel-rollout/0.jpg', '/images/exercises/ab-wheel-rollout/1.jpg']
   },
-  'chest-supported-row': {
+  't-bar-row': {
     dbId: 'T-Bar_Row_with_Handle',
     name: 'T-Bar Row with Handle',
-    images: ['/images/exercises/chest-supported-row/0.jpg', '/images/exercises/chest-supported-row/1.jpg']
+    images: ['/images/exercises/t-bar-row/0.jpg', '/images/exercises/t-bar-row/1.jpg']
+  },
+  'db-triceps-kickback': {
+    dbId: 'Tricep_Dumbbell_Kickback',
+    name: 'Tricep Dumbbell Kickback',
+    images: ['/images/exercises/db-triceps-kickback/0.jpg', '/images/exercises/db-triceps-kickback/1.jpg']
   },
   'close-grip-lat-pulldown': {
     dbId: 'Close-Grip_Front_Lat_Pulldown',

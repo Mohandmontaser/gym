@@ -1,5 +1,74 @@
 # CHANGELOG — IronLog PPL
 
+## [1.5.0] - Exercise Program Updates: Replaced Dips & Chest-Supported Row, Added Incline Barbell, Decline Cable, T-Bar Row & Kickbacks, Multi-Day History
+
+### 1. Program Structure Changes
+* **Day 2 (Pull 1)**:
+  - Added **ترايسبس دمبل كيك باك (Dumbbell Triceps Kickback)**: 3 sets x 12–15 reps, rest 60–90 s. Positioned after Incline Dumbbell Curl and before forearm work. Total sets: 29.
+* **Day 5 (Push 2)**:
+  - Reordered and updated exercise sequence (total sets: 32):
+    1. Overhead Press (barbell): 4 x 6–8, rest 150 s.
+    2. **NEW: بنش علوي بالبار (Incline Barbell Bench Press)**: 3 x 8–10, rest 2 min (120 s).
+    3. Flat Dumbbell Press: 3 x 8–12, rest 90 s.
+    4. **REPLACES Dips: بنش سفلي بالكابل (Decline Cable Bench Press)**: 3 x 10–12, rest 90 s.
+    5. Cable Lateral Raise: 4 x 15–20, rest 60 s.
+    6. Low-to-High Cable Crossover: 3 x 12–15, rest 60 s.
+    7. Skull Crushers: 3 x 8–12, rest 75 s.
+    8. Rope Pushdown: 3 x 12–15, rest 60 s.
+    9. Hanging Leg Raise: 3 x 10–15, rest 60 s.
+    10. Ab Wheel Rollout: 3 x 8–12, rest 60 s.
+* **Day 6 (Pull 2)**:
+  - **REPLACES Chest-Supported Row: تي بار رو (T-Bar Row, plate-loaded)**: 4 x 8–10, rest 2 min (120 s).
+  - Added **ترايسبس دمبل كيك باك (Dumbbell Triceps Kickback)**: 3 x 12–15, rest 75 s. Positioned after Preacher Curl and before forearm work. Total sets: 31.
+* **Day 1 (Push 1)**:
+  - Kept Incline Dumbbell Press unchanged.
+
+---
+
+### 2. Complete Purge of Removed Exercises
+* Completely purged `dips` and `chest-supported-row` from the entire codebase:
+  - Data files (`exercises.data.ts`, `program.data.ts`, `image-map.ts`).
+  - Public assets: Deleted `public/images/exercises/dips/`, `public/images/exercises/chest-supported-row/`, and legacy `public/assets/exercises/dips.svg`.
+  - Zero mentions of "dips", "متوازي", "machine chest press", "chest-supported", or "مسنود" across all source files, documentation, scripts, and tests.
+
+---
+
+### 3. Detailed Arabic Guides & Media Integration
+* Added rich educational Arabic guides for all 4 exercises:
+  - 5 sequential execution steps (`خطوات الأداء`).
+  - 3 critical form cues (`نصائح وتكنيك`).
+  - Common mistakes (`أخطاء شائعة`).
+  - Viable alternatives (`بدائل`).
+  - YouTube search fallback links (`searchQuery`).
+* **Image Assets**:
+  - Mapped to `free-exercise-db` entries:
+    - `incline-barbell-press` -> `Barbell_Incline_Bench_Press_-_Medium_Grip`
+    - `decline-cable-press` -> `Cable_Chest_Press`
+    - `t-bar-row` -> `T-Bar_Row_with_Handle`
+    - `db-triceps-kickback` -> `Tricep_Dumbbell_Kickback`
+  - Downloaded `0.jpg` (start position) and `1.jpg` (peak contraction) for each exercise.
+  - Image verification script (`npm run check:images`) reports 110/110 images valid (0 missing, 0 fallbacks).
+
+---
+
+### 4. Multi-Day Progression Table in Exercise Detail View
+* Supported exercises that appear on multiple days (such as `db-triceps-kickback` on Day 2 and Day 6):
+  - When accessed from the active workout (`TodayComponent`), the route passes `?dayId=day-X`, showing the 4-week progression table for that specific day.
+  - When accessed directly from the **Exercises Library** tab (`ExerciseLibraryComponent`), the component detects all days featuring the exercise via `programService.getDaysForExercise(id)` and renders a dedicated 4-week comparison table for each day, complete with badges (`اليوم الثاني: Pull 1` / `اليوم السادس: Pull 2`).
+
+---
+
+### 5. Verification & Testing
+* **Automated Unit Tests**:
+  - Expanded `src/app/services/program.service.spec.ts` to test Day 2, Day 5, and Day 6 exercise lists, set counts, multi-day kickback mapping, and verified absence of removed exercises.
+  - 34/34 tests pass (`npm test -- --watch=false`).
+* **Production Build**:
+  - `npm run build` succeeds with 0 errors and 0 warnings.
+* **Mobile Viewport Verification**:
+  - Verified on 390x844 mobile viewport: Day 5 workout list, Day 6 workout list, all 4 exercise pages, and the dual 4-week progression tables for kickbacks.
+
+---
+
 ## [1.4.0] - Updated Supplements List in Food Tab (Added Zinc, Multivitamins, B12; Removed Vitamin D & Magnesium)
 
 ### 1. Removed Obsolete Supplements

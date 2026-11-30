@@ -39,14 +39,12 @@ Every exercise has:
 | `standing-calf-raise` | Standing Calf Raise | YouTube (nocookie) | Jeff Nippard | `-M4-G8p8fmc` |
 | `overhead-press-barbell` | Overhead Press (Barbell) | YouTube (nocookie) | Alan Thrall | `2yjwXTZQDDI` |
 | `flat-dumbbell-press` | Flat Dumbbell Press | YouTube (nocookie) | Jeff Nippard | `VmB1G1K7v94` |
-| `dips` | Parallel Bar Dips | YouTube (nocookie) | Calisthenicmovement | `2z8JmcrW-As` |
 | `cable-lateral-raise` | Cable Lateral Raise | YouTube (nocookie) | Jeff Nippard | `PPrzBWZDOhA` |
 | `low-to-high-cable-crossover` | Low-to-High Crossover | YouTube (nocookie) | Jeremy Ethier | `7hSgC3WwP68` |
 | `skull-crushers` | EZ Skull Crushers | YouTube (nocookie) | Jeff Nippard | `d_KZxkY_0aw` |
 | `rope-pushdown` | Rope Pushdown | YouTube (nocookie) | Sean Nalewanyj | `6Fzep104f0s` |
 | `hanging-leg-raise` | Hanging Leg Raise | YouTube (nocookie) | Athlean-X | `hdng3Nm1x_E` |
 | `ab-wheel-rollout` | Ab Wheel Rollout | YouTube (nocookie) | Jeff Nippard | `rqiTPdK1cWg` |
-| `chest-supported-row` | Chest-Supported Row | YouTube (nocookie) | Jeff Nippard | `0UBRfiO4zDs` |
 | `close-grip-lat-pulldown` | Close-Grip Lat Pulldown | YouTube (nocookie) | Scott Herman Fitness | `IknBb5kdoxE` |
 | `one-arm-dumbbell-row` | One-Arm Dumbbell Row | YouTube (nocookie) | Jeremy Ethier | `pYcpY20QaE8` |
 | `straight-arm-pulldown` | Straight-Arm Pulldown | YouTube (nocookie) | Jeff Nippard | `Aj_n0sXn8hY` |
@@ -71,6 +69,10 @@ The following items are configured with dynamic search query fallbacks rather th
 
 | Item Type | Item ID | Name | Fallback Search Query | File to Edit |
 |---|---|---|---|---|
+| Exercise | `incline-barbell-press` | Incline Barbell Bench Press | `بنش علوي بالبار شرح incline barbell bench press form` | `src/app/data/exercises.data.ts` |
+| Exercise | `decline-cable-press` | Decline Cable Bench Press | `بنش سفلي بالكابل شرح decline cable chest press proper form` | `src/app/data/exercises.data.ts` |
+| Exercise | `t-bar-row` | T-Bar Row | `تي بار رو شرح t-bar row proper form` | `src/app/data/exercises.data.ts` |
+| Exercise | `db-triceps-kickback` | Dumbbell Triceps Kickback | `ترايسبس دمبل كيك باك شرح dumbbell triceps kickback proper form` | `src/app/data/exercises.data.ts` |
 | Cardio | `cardio-liss` | Incline Treadmill Walk (LISS) | `incline treadmill walking for fat loss zone 2` | `src/app/data/exercises.data.ts` |
 | Cardio | `cardio-hiit-bike` | Stationary Bike HIIT | `stationary bike hiit workout intervals` | `src/app/data/exercises.data.ts` |
 | Recipe | `classic-shake` | Classic Whey Shake | `how to make whey protein shake without clumps` | `src/app/data/recipes.data.ts` |

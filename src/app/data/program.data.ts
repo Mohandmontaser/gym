@@ -57,6 +57,7 @@ export const PROGRAM_DAYS: ProgramDay[] = [
       { exerciseId: 'face-pull', sets: 3, repRange: '15-20', restSec: 60, group: 'isolation' },
       { exerciseId: 'barbell-curl', sets: 3, repRange: '8-10', restSec: 75, group: 'isolation' },
       { exerciseId: 'incline-dumbbell-curl', sets: 3, repRange: '10-12', restSec: 60, group: 'isolation' },
+      { exerciseId: 'db-triceps-kickback', sets: 3, repRange: '12-15', restSec: 75, group: 'isolation' },
       { exerciseId: 'wrist-curl', sets: 3, repRange: '12-20', restSec: 60, group: 'forearms' },
       { exerciseId: 'reverse-ez-curl', sets: 3, repRange: '10-15', restSec: 60, group: 'forearms' }
     ],
@@ -134,8 +135,9 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     },
     exercises: [
       { exerciseId: 'overhead-press-barbell', sets: 4, repRange: '6-8', restSec: 150, group: 'main' },
+      { exerciseId: 'incline-barbell-press', sets: 3, repRange: '8-10', restSec: 120, group: 'main' },
       { exerciseId: 'flat-dumbbell-press', sets: 3, repRange: '8-12', restSec: 90, group: 'main' },
-      { exerciseId: 'dips', sets: 3, repRange: '8-12', restSec: 90, group: 'main' },
+      { exerciseId: 'decline-cable-press', sets: 3, repRange: '10-12', restSec: 90, group: 'main' },
       { exerciseId: 'cable-lateral-raise', sets: 4, repRange: '15-20', restSec: 60, group: 'isolation' },
       { exerciseId: 'low-to-high-cable-crossover', sets: 3, repRange: '12-15', restSec: 60, group: 'isolation' },
       { exerciseId: 'skull-crushers', sets: 3, repRange: '8-12', restSec: 75, group: 'isolation' },
@@ -166,13 +168,14 @@ export const PROGRAM_DAYS: ProgramDay[] = [
       ar: 'سحب أرضي وجهاز لكثافة الظهر مع كتف خلفي وباي وحمل أوزان للساعد.'
     },
     exercises: [
-      { exerciseId: 'chest-supported-row', sets: 4, repRange: '8-10', restSec: 120, group: 'main' },
+      { exerciseId: 't-bar-row', sets: 4, repRange: '8-10', restSec: 120, group: 'main' },
       { exerciseId: 'close-grip-lat-pulldown', sets: 3, repRange: '10-12', restSec: 90, group: 'main' },
       { exerciseId: 'one-arm-dumbbell-row', sets: 3, repRange: '10-12', restSec: 90, group: 'main' },
       { exerciseId: 'straight-arm-pulldown', sets: 3, repRange: '12-15', restSec: 60, group: 'isolation' },
       { exerciseId: 'rear-delt-fly', sets: 3, repRange: '15-20', restSec: 60, group: 'isolation' },
       { exerciseId: 'hammer-curl', sets: 3, repRange: '10-12', restSec: 60, group: 'isolation' },
       { exerciseId: 'preacher-curl', sets: 3, repRange: '10-12', restSec: 60, group: 'isolation' },
+      { exerciseId: 'db-triceps-kickback', sets: 3, repRange: '12-15', restSec: 75, group: 'isolation' },
       { exerciseId: 'reverse-wrist-curl', sets: 3, repRange: '15-20', restSec: 60, group: 'forearms' },
       { exerciseId: 'farmers-walk', sets: 3, repRange: '30-40 m', restSec: 75, group: 'forearms' }
     ],

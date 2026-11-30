@@ -224,36 +224,51 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
           </div>
         </details>
 
-        <!-- 6. Simple Table of Weights per set for Week 1-4 at the bottom -->
-        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 shadow-soft">
-          <h2 class="text-sm font-black text-[#111827] mb-3">
-            سجل الأوزان عبر الأسابيع (الأسبوع 1 إلى 4)
-          </h2>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-center border-collapse">
-              <thead>
-                <tr class="border-b border-[#E5E7EB] text-[#6B7280] font-bold">
-                  <th class="py-2 px-1 text-start">المجموعة</th>
-                  <th class="py-2 px-1">أسبوع 1</th>
-                  <th class="py-2 px-1">أسبوع 2</th>
-                  <th class="py-2 px-1">أسبوع 3</th>
-                  <th class="py-2 px-1">أسبوع 4</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (row of historyRows; track row.setNumber) {
-                  <tr class="border-b border-[#E5E7EB]/60 hover:bg-neutral-50">
-                    <td class="py-2.5 px-1 font-bold text-[#111827] text-start">سيت {{ row.setNumber }}</td>
-                    <td class="py-2.5 px-1 font-medium" [class.text-[#16A34A]]="row.w1">{{ formatSet(row.w1) }}</td>
-                    <td class="py-2.5 px-1 font-medium" [class.text-[#16A34A]]="row.w2">{{ formatSet(row.w2) }}</td>
-                    <td class="py-2.5 px-1 font-medium" [class.text-[#16A34A]]="row.w3">{{ formatSet(row.w3) }}</td>
-                    <td class="py-2.5 px-1 font-medium" [class.text-[#16A34A]]="row.w4">{{ formatSet(row.w4) }}</td>
-                  </tr>
+        <!-- 6. Simple Table(s) of Weights per set for Week 1-4 at the bottom -->
+        <div class="space-y-4">
+          @for (table of historyTables; track table.dayId) {
+            <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 shadow-soft">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-black text-[#111827]">
+                  سجل الأوزان عبر الأسابيع (الأسبوع 1 إلى 4)
+                </h2>
+                @if (historyTables.length > 1) {
+                  <span class="text-xs font-bold text-[#F26B1D] bg-orange-50 px-2.5 py-1 rounded-lg border border-orange-200/50">
+                    {{ table.dayTitle }}
+                  </span>
+                } @else if (table.dayTitle !== 'سجل الأوزان عبر الأسابيع') {
+                  <span class="text-xs font-bold text-[#16A34A] bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/50">
+                    {{ table.dayTitle }}
+                  </span>
                 }
-              </tbody>
-            </table>
-          </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-center border-collapse">
+                  <thead>
+                    <tr class="border-b border-[#E5E7EB] text-[#6B7280] font-bold">
+                      <th class="py-2 px-1 text-start">المجموعة</th>
+                      <th class="py-2 px-1">أسبوع 1</th>
+                      <th class="py-2 px-1">أسبوع 2</th>
+                      <th class="py-2 px-1">أسبوع 3</th>
+                      <th class="py-2 px-1">أسبوع 4</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of table.rows; track row.setNumber) {
+                      <tr class="border-b border-[#E5E7EB]/60 hover:bg-neutral-50">
+                        <td class="py-2.5 px-1 font-bold text-[#111827] text-start">سيت {{ row.setNumber }}</td>
+                        <td class="py-2.5 px-1 font-medium" [class.text-[#16A34A]]="row.w1">{{ formatSet(row.w1) }}</td>
+                        <td class="py-2.5 px-1 font-medium" [class.text-[#16A34A]]="row.w2">{{ formatSet(row.w2) }}</td>
+                        <td class="py-2.5 px-1 font-medium" [class.text-[#16A34A]]="row.w3">{{ formatSet(row.w3) }}</td>
+                        <td class="py-2.5 px-1 font-medium" [class.text-[#16A34A]]="row.w4">{{ formatSet(row.w4) }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          }
         </div>
 
       }
@@ -270,7 +285,7 @@ export class ExerciseDetailComponent implements OnInit {
   public exercise?: Exercise;
   public isVideoLoaded = signal<boolean>(false);
   public safeVideoUrl?: SafeResourceUrl;
-  public historyRows: { setNumber: number; w1?: SetLog; w2?: SetLog; w3?: SetLog; w4?: SetLog }[] = [];
+  public historyTables: { dayId: string; dayTitle: string; rows: { setNumber: number; w1?: SetLog; w2?: SetLog; w3?: SetLog; w4?: SetLog }[] }[] = [];
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -330,7 +345,30 @@ export class ExerciseDetailComponent implements OnInit {
 
   loadHistory(): void {
     if (!this.exercise) return;
-    this.historyRows = this.workoutLog.getFourWeekComparison(this.exercise.id);
+    const dayIdParam = this.route.snapshot.queryParamMap.get('dayId');
+    const programDays = this.programService.getDaysForExercise(this.exercise.id);
+
+    if (dayIdParam) {
+      const targetDay = programDays.find(d => d.id === dayIdParam) || this.programService.getDayById(dayIdParam);
+      const dayTitle = targetDay ? `${targetDay.arabicLabel}: ${targetDay.name.ar}` : 'سجل الأوزان عبر الأسابيع';
+      this.historyTables = [{
+        dayId: dayIdParam,
+        dayTitle,
+        rows: this.workoutLog.getExerciseFourWeekComparison(dayIdParam, this.exercise.id)
+      }];
+    } else if (programDays.length > 0) {
+      this.historyTables = programDays.map(d => ({
+        dayId: d.id,
+        dayTitle: `${d.arabicLabel}: ${d.name.ar}`,
+        rows: this.workoutLog.getExerciseFourWeekComparison(d.id, this.exercise!.id)
+      }));
+    } else {
+      this.historyTables = [{
+        dayId: 'day-1',
+        dayTitle: 'سجل الأوزان عبر الأسابيع',
+        rows: this.workoutLog.getExerciseFourWeekComparison('day-1', this.exercise.id)
+      }];
+    }
   }
 
   formatSet(s?: SetLog): string {

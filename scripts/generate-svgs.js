@@ -125,7 +125,7 @@ const exercises = [
   { file: 'lying-leg-curl.svg', title: 'LEG CURL', color: '#f43f5e', icon: ICONS.legcurl },
   { file: 'calf-raise.svg', title: 'CALF RAISE', color: '#f43f5e', icon: ICONS.calf },
   { file: 'overhead-press.svg', title: 'OVERHEAD PRESS', color: '#38bdf8', icon: ICONS.overhead },
-  { file: 'dips.svg', title: 'PARALLEL DIPS', color: '#f97316', icon: ICONS.dip },
+  { file: 'decline-cable-press.svg', title: 'DECLINE CABLE PRESS', color: '#f97316', icon: ICONS.bench },
   { file: 'leg-raise.svg', title: 'LEG RAISE', color: '#10b981', icon: ICONS.crunch },
   { file: 'ab-wheel.svg', title: 'AB WHEEL', color: '#10b981', icon: ICONS.plank },
   { file: 'farmers-walk.svg', title: 'FARMERS WALK', color: '#eab308', icon: ICONS.wrist },

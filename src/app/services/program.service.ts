@@ -37,6 +37,10 @@ export class ProgramService {
     return this.getProgramDayById(id);
   }
 
+  public getDaysForExercise(exerciseId: string): ProgramDay[] {
+    return this.days.filter(d => d.exercises.some(e => e.exerciseId === exerciseId));
+  }
+
   /**
    * Parse the top of a rep range string (e.g. '5-8' -> 8, '8-10' -> 10, '12-15' -> 15, '45-60 s' -> 60)
    */

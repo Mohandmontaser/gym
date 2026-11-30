@@ -563,7 +563,7 @@ export const EXERCISES_DATA: Exercise[] = [
       ar: ['تقويس أسفل الظهر بيعرضك للإصابة', 'الوقوف باستقامة زائدة يحول التمرين لترابيس', 'النطر بالوسط لرفع وزن مبالغ فيه']
     },
     alternatives: {
-      easier: { name: 'Chest-Supported Row' },
+      easier: { name: 'Seated Cable Row' },
       harder: { name: 'Pendlay Row (from dead stop on floor)' }
     },
     image: '/images/exercises/barbell-row/0.jpg',
@@ -614,7 +614,7 @@ export const EXERCISES_DATA: Exercise[] = [
       ar: ['المرجحة بالضهر لقدام ولورا', 'رفع الأكتاف لأعلى عند السحب']
     },
     alternatives: {
-      easier: { name: 'Chest-Supported Machine Row' },
+      easier: { name: 'T-Bar Row' },
       harder: { name: 'Single-Arm Cable Row' }
     },
     image: '/images/exercises/seated-cable-row/0.jpg',
@@ -1295,7 +1295,7 @@ export const EXERCISES_DATA: Exercise[] = [
       ar: ['فتح الكوع بزاوية 90 درجة يجهد الكتف', 'نطر الوزن من تحت']
     },
     alternatives: {
-      easier: { name: 'Machine Chest Press' },
+      easier: { name: 'Push-ups' },
       harder: { name: 'Paused Dumbbell Press' }
     },
     image: '/images/exercises/flat-dumbbell-press/0.jpg',
@@ -1308,54 +1308,137 @@ export const EXERCISES_DATA: Exercise[] = [
     }
   },
   {
-    id: 'dips',
+    id: 'incline-barbell-press',
     name: {
-      en: 'Parallel Bar Dips',
-      ar: 'متوازي للصدر والترايسبس'
+      en: 'Incline Barbell Bench Press',
+      ar: 'بنش علوي بالبار'
     },
     muscles: {
       primary: ['chest'],
-      secondary: ['triceps', 'shoulders']
+      secondary: ['shoulders', 'triceps']
     },
-    equipment: 'bodyweight',
+    equipment: 'barbell',
     category: 'chest',
     defaultSets: 3,
-    defaultRepRange: '8-12',
+    defaultRepRange: '8-10',
+    defaultRestSec: 120,
+    isCompound: true,
+    steps: {
+      en: [
+        'Set the incline bench to roughly 30 degrees and lie back with eyes under the racked bar.',
+        'Retract your shoulder blades and plant your feet firmly on the floor.',
+        'Unrack the bar and lower it with control to upper chest, just below collarbones.',
+        'Press upward in a straight line until arms are extended.',
+        'Lower smoothly with control without bouncing off the ribcage.'
+      ],
+      ar: [
+        'اضبط البنش على 30 درجة، واستلقي والبار فوق عينك.',
+        'شد لوحي الكتف لورا وثبّت رجلك على الأرض.',
+        'فك البار وانزله ببطء لأعلى الصدر (تحت الترقوة شوية).',
+        'ادفعه لفوق في خط مستقيم لحد ما تفرد دراعك.',
+        'ارجع بتحكم من غير ما تخبّط البار في صدرك.'
+      ]
+    },
+    cues: {
+      en: [
+        '30-degree incline maximizes upper clavicular head over front delts',
+        'Tuck elbows at 45 degrees, avoid 90-degree flare',
+        'Use safety pins or a spotter on heavy working sets'
+      ],
+      ar: [
+        'زاوية 30 درجة أحسن من 45 لأنها بتشغل الصدر العلوي ومبترهقش الكتف.',
+        'الكوع بزاوية 45 درجة من جسمك مش مفتوح خالص.',
+        'اطلب مساعد أو استخدم سيفتي بار.'
+      ]
+    },
+    mistakes: {
+      en: [
+        'Incline angle steeper than 45 degrees loading front delts',
+        'Excessive lumbar arching reducing effective incline',
+        'Bouncing bar off clavicle'
+      ],
+      ar: [
+        'بنش مرفوع زيادة (أكتر من 45) يحول الحمل للكتف',
+        'تقويس الضهر زيادة عن اللزوم',
+        'نزول سريع ونطر البار من على الصدر'
+      ]
+    },
+    alternatives: {
+      easier: { name: 'Incline Smith Machine Press' },
+      harder: { name: 'Incline Dumbbell Press' }
+    },
+    image: '/images/exercises/incline-barbell-press/0.jpg',
+    video: {
+      provider: 'youtube',
+      title: 'Incline Barbell Bench Press Proper Form',
+      searchQuery: 'بنش علوي بالبار شرح incline barbell bench press form'
+    }
+  },
+  {
+    id: 'decline-cable-press',
+    name: {
+      en: 'Decline Cable Bench Press',
+      ar: 'بنش سفلي بالكابل'
+    },
+    muscles: {
+      primary: ['chest'],
+      secondary: ['shoulders', 'triceps']
+    },
+    equipment: 'cable',
+    category: 'chest',
+    defaultSets: 3,
+    defaultRepRange: '10-12',
     defaultRestSec: 90,
     isCompound: true,
     steps: {
       en: [
-        'Grip parallel dip bars and jump up to lockout with straight arms.',
-        'Lean torso slightly forward (15-20 degrees) to place emphasis on the chest.',
-        'Lower your body by bending elbows until upper arms are roughly parallel to floor (90 degrees).',
-        'Press firmly through palms to return to top lockout.'
+        'Set an adjustable bench to a slight decline (15-30 degrees) centered between two cable stacks with pulleys set low.',
+        'Grasp the handles, secure your legs in the decline pads, and lie firmly back on the bench.',
+        'Start with elbows bent at your sides below chest level and handles near lower chest.',
+        'Press the handles forward and slightly downward until arms are extended without locking elbows.',
+        'Control the return over 2-3 seconds, feeling a full stretch across the lower pecs.'
       ],
       ar: [
-        'امسك بارات المتوازي واطلع لفوق وافرد دراعاتك بثبات.',
-        'ميل بجذعك للأمام شوية (15-20 درجة) عشان تركز الحمل على عضلات الصدر.',
-        'انزل بجسمك بثني الكوع لحد ما يكون دراعك العلوي موازي للأرض (زاوية 90).',
-        'ادفع بقوة بكف إيدك واطلع لفوق لنقطة البداية.'
+        'اضبط البنش على ميل سفلي خفيف (15 لـ 30 درجة) بين الكابلين، والبكر واطية ورا راسك.',
+        'امسك المقبضين وثبّت رجلك في المساند وضهرك على البنش.',
+        'ابدأ والكوع مثني على جنب أسفل صدرك والمقبضين عند الصدر.',
+        'ادفع المقبضين لقدام وشوية لتحت لحد ما تفرد دراعك من غير تقفيل عنيف للكوع.',
+        'ارجع ببطء في 2 لـ 3 ثواني وحس بمط الصدر.'
       ]
     },
     cues: {
-      en: ['Lean forward for chest, stay upright for triceps', 'Control the descent, do not plunge too deep'],
-      ar: ['ميل لقدام للصدر، خليك مستقيم للتراي', 'انزل بتحكم وما تنزلش أعمق من اللازم لحماية كتفك']
+      en: [
+        'Squeeze the lower chest at full contraction',
+        'Keep shoulder blades retracted and depressed away from ears',
+        'Use lighter weight than standard barbell decline for strict control'
+      ],
+      ar: [
+        'اعصر أسفل الصدر في آخر الحركة.',
+        'خلي كتفك ثابت لورا ومش مرفوع لودنك.',
+        'استخدم وزن أخف من البنش العادي.'
+      ]
     },
     mistakes: {
-      en: ['Excessive depth straining anterior shoulder capsule', 'Swinging legs wildly'],
-      ar: ['النزول العميق زيادة عن اللزوم يؤذي أوتار الكتف', 'مرجحة الرجلين']
+      en: [
+        'Shrugging shoulders up toward ears',
+        'Violently locking out elbows at the top',
+        'Rushing the eccentric lowering phase'
+      ],
+      ar: [
+        'رفع الكتف ناحية الودن',
+        'فرد الكوع بقوة وقفل المفصل',
+        'سرعة النزول وإهمال التحكم السلبي'
+      ]
     },
     alternatives: {
-      easier: { name: 'Assisted Dip Machine / Machine Chest Press' },
-      harder: { name: 'Weighted Dips (+10-20 kg)' }
+      easier: { name: 'كروس أوفر من فوق لتحت واقف (High-to-Low Cable Crossover Press)' },
+      harder: { name: 'بنش سفلي بالدمبل (Decline Dumbbell Press)' }
     },
-    image: '/images/exercises/dips/0.jpg',
+    image: '/images/exercises/decline-cable-press/0.jpg',
     video: {
       provider: 'youtube',
-      id: '2z8JmcrW-As',
-      title: 'How To Do Dips (Chest vs Triceps Focus)',
-      channel: 'Calisthenicmovement',
-      embedUrl: 'https://www.youtube-nocookie.com/embed/2z8JmcrW-As'
+      title: 'Decline Cable Bench Press Proper Form',
+      searchQuery: 'بنش سفلي بالكابل شرح decline cable chest press proper form'
     }
   },
   {
@@ -1667,14 +1750,14 @@ export const EXERCISES_DATA: Exercise[] = [
 
   // --- WEDNESDAY / PULL 2 ---
   {
-    id: 'chest-supported-row',
+    id: 't-bar-row',
     name: {
-      en: 'Chest-Supported Row / T-Bar Row',
-      ar: 'سحب جهاز مستند الصدر / تي بار رو'
+      en: 'T-Bar Row',
+      ar: 'تي بار رو'
     },
     muscles: {
       primary: ['back'],
-      secondary: ['biceps']
+      secondary: ['shoulders', 'biceps']
     },
     equipment: 'machine',
     category: 'back',
@@ -1684,37 +1767,120 @@ export const EXERCISES_DATA: Exercise[] = [
     isCompound: true,
     steps: {
       en: [
-        'Adjust chest pad so upper chest clears top of pad.',
-        'Grip handles firmly and brace chest against pad without arching lower back.',
-        'Row handles back by driving elbows past torso and retracting scapulae.',
-        'Hold peak contraction for 1 second, then lower slowly to feel a deep lat and rhomboid stretch.'
+        'Straddle the platform with feet shoulder-width, hinge at hips with neutral spine.',
+        'Grip handles firmly and set shoulders down and back.',
+        'Pull weight toward lower chest with elbows tracking close to torso.',
+        'Squeeze scapulae firmly together at peak contraction.',
+        'Lower weights smoothly without rounding the lumbar spine.'
       ],
       ar: [
-        'اضبط مسند الصدر بحيث يكون صدرك العلوي أعلى المسند قليلاً.',
-        'امسك المقابض بإحكام وثبت صدرك على المسند.',
-        'اسحب المقابض للخلف بتوجيه كوعك لورا مع ضم لوحي الكتف بقوة.',
-        'اثبت ثانية في القمة وانزل ببطء لتحصل على إطالة ممتازة للظهر.'
+        'قف على الجهاز ورجلك بعرض الكتف، وانحني من الحوض وضهرك مستقيم.',
+        'امسك المقبض ورجّع كتفك لورا قبل ما تسحب.',
+        'اسحب الأوزان ناحية صدرك السفلي والكوع قريب من جسمك.',
+        'اعصر لوحي الكتف ثانية.',
+        'نزّل ببطء لحد ما تفرد دراعك من غير ما تدوّر ضهرك.'
       ]
     },
     cues: {
-      en: ['Chest stays glued to pad', 'Drive elbows back, squeeze upper back', 'Full stretch forward'],
-      ar: ['صدرك لازق في المسند طول الحركة', 'وجه كوعك لورا واعصر أعلى الظهر', 'انزل وافرد للآخر']
+      en: [
+        'Chest proud, spine neutral throughout the movement',
+        'Pull with elbows rather than yanking with forearms',
+        'Eliminate excessive hip drive or jerking'
+      ],
+      ar: [
+        'صدرك لفوق وضهرك مستقيم طول الحركة.',
+        'اسحب بكوعك مش بإيدك.',
+        'من غير تأرجح بالجسم.'
+      ]
     },
     mistakes: {
-      en: ['Lifting chest off pad to heave weight', 'Shrugging shoulders into neck'],
-      ar: ['رفع الصدر من على المسند للنطر بالوزن', 'رفع الأكتاف لأعلى عند السحب']
+      en: [
+        'Rounding upper or lower back during the pull',
+        'Standing upright and using excessive body swing',
+        'Bicep dominance instead of lat retraction'
+      ],
+      ar: [
+        'تدوير الضهر وفقدان التقعر الطبيعي',
+        'تأرجح الجسم واستخدام عزم الاندفاع',
+        'سحب بالإيد بدل عضلات الضهر'
+      ]
     },
     alternatives: {
-      easier: { name: 'Dumbbell Incline Chest Supported Row' },
-      harder: { name: 'T-Bar Row (free weight)' }
+      easier: { name: 'تجديف كابل جالس (Seated Cable Row)' },
+      harder: { name: 'تجديف بار حر محني (Bent-Over Barbell Row)' }
     },
-    image: '/images/exercises/chest-supported-row/0.jpg',
+    image: '/images/exercises/t-bar-row/0.jpg',
     video: {
       provider: 'youtube',
-      id: '0UBRfiO4zDs',
-      title: 'Chest-Supported Row Form',
-      channel: 'Jeff Nippard',
-      embedUrl: 'https://www.youtube-nocookie.com/embed/0UBRfiO4zDs'
+      title: 'T-Bar Row Proper Form',
+      searchQuery: 'تي بار رو شرح t-bar row proper form'
+    }
+  },
+  {
+    id: 'db-triceps-kickback',
+    name: {
+      en: 'Dumbbell Triceps Kickback',
+      ar: 'ترايسبس دمبل كيك باك'
+    },
+    muscles: {
+      primary: ['triceps'],
+      secondary: ['shoulders']
+    },
+    equipment: 'dumbbell',
+    category: 'triceps',
+    defaultSets: 3,
+    defaultRepRange: '12-15',
+    defaultRestSec: 75,
+    isCompound: false,
+    steps: {
+      en: [
+        'Place one hand and knee on a bench or hinge forward at hips with a flat back.',
+        'Bend working elbow to 90 degrees with upper arm pinned parallel to torso.',
+        'Extend forearm straight back until arm is fully straight.',
+        'Squeeze triceps hard at peak contraction for one second.',
+        'Return under control without moving the upper elbow.'
+      ],
+      ar: [
+        'إيد وركبة على البنش، أو انحني من الحوض بضهر مستقيم والدمبل في إيدك التانية.',
+        'الكوع مثني 90 درجة وملزوق في جنبك والدراع العلوي موازي للأرض.',
+        'افرد دراعك لورا لحد ما يبقى مستقيم.',
+        'اعصر الترايسبس ثانية في الآخر.',
+        'ارجع ببطء من غير ما تحرك الكوع.'
+      ]
+    },
+    cues: {
+      en: [
+        'Keep elbow strictly locked in place as the sole pivot point',
+        'Focus on peak squeeze over heavy weight',
+        'Perform unilaterally for symmetrical development'
+      ],
+      ar: [
+        'استخدم وزن خفيف وتحكم كامل.',
+        'الكوع ثابت ومش بيتحرك طول الحركة.',
+        'اعمل كل ذراع على حدة.'
+      ]
+    },
+    mistakes: {
+      en: [
+        'Swinging the torso to generate momentum',
+        'Dropping elbow down during contraction',
+        'Using excessive weight preventing full extension'
+      ],
+      ar: [
+        'تأرجح الجسم ونطر الوزن',
+        'تحريك الكوع لأعلى وأسفل',
+        'استخدام وزن تقيل يمنع الفرد الكامل'
+      ]
+    },
+    alternatives: {
+      easier: { name: 'كيك باك بالكابل (Cable Triceps Kickback)' },
+      harder: { name: 'ترايسبس فوق الراس بالدمبل (Overhead DB Triceps Extension)' }
+    },
+    image: '/images/exercises/db-triceps-kickback/0.jpg',
+    video: {
+      provider: 'youtube',
+      title: 'Dumbbell Triceps Kickback Proper Form',
+      searchQuery: 'ترايسبس دمبل كيك باك شرح dumbbell triceps kickback proper form'
     }
   },
   {

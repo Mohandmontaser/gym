@@ -23,7 +23,7 @@ export type EquipmentType =
 export interface ExerciseMediaVideo {
   provider: 'youtube' | 'search';
   id?: string;
-  title: string;
+  title?: string;
   channel?: string;
   searchQuery?: string;
   embedUrl?: string;
