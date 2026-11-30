@@ -1,5 +1,26 @@
 # CHANGELOG — IronLog PPL
 
+## [1.5.1] - Removed Bottom Rest Timer on Set Checkmark & Contextual Back Navigation with Exact Exercise Scroll Restoration
+
+### 1. Completely Removed Bottom Rest Timer Popup
+* **No Popup on Set Checkmark**:
+  - Removed `timer.startTimer(...)` from set completion in `ExerciseCardLoggerComponent`.
+  - Checking a set now strictly marks the set as finished with green styling and updates progress percentage, with zero drawers, popups, or timer bars appearing from the bottom.
+  - Removed `<app-rest-timer-bar />` from the root layout in `app.html` and `app.ts` to ensure no floating timer overlay can ever cover the screen or bottom tabs.
+
+### 2. Contextual Back Navigation & Scroll Restoration to Exact Exercise
+* **Smart Back Button in Exercise Details**:
+  - Replaced hardcoded `routerLink="/exercises"` back button in `ExerciseDetailComponent` with an intelligent `goBack()` handler.
+  - When opened from an active workout (e.g. from `/workout` with `dayId` and `week`), clicking the back button returns directly to the active workout screen rather than the general exercise library.
+  - If opened from the general exercise library (`/exercises`), it returns to the library cleanly.
+* **Exact Exercise Scroll & Expansion Restoration**:
+  - The return route carries `scrollEx: exercise.id`.
+  - `TodayComponent` automatically preserves and activates the exact week and training day the user was on.
+  - `TodayComponent` smooth-scrolls directly to the specific exercise card, centers it in the viewport right below the sticky header, applies a subtle pulse outline highlight, and auto-expands the card ready for set logging.
+  - Refactored day pill scrolling to operate on the horizontal container alone (`days-strip-container.scrollTo`), preventing horizontal pill centering from fighting against vertical page scrolling.
+
+---
+
 ## [1.5.0] - Exercise Program Updates: Replaced Dips & Chest-Supported Row, Added Incline Barbell, Decline Cable, T-Bar Row & Kickbacks, Multi-Day History
 
 ### 1. Program Structure Changes

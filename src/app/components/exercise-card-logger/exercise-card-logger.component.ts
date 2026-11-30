@@ -1,10 +1,9 @@
 import { Component, Input, OnInit, inject, signal, computed, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 import { Exercise, SetLog, ExerciseLog } from '../../models';
 import { WorkoutLogService } from '../../services/workout-log.service';
-import { TimerService } from '../../services/timer.service';
 import { WorkoutProgressService } from '../../services/workout-progress.service';
 
 @Component({
@@ -13,7 +12,8 @@ import { WorkoutProgressService } from '../../services/workout-progress.service'
   imports: [CommonModule, FormsModule, RouterModule],
   template: `
     <div 
-      class="bg-white border rounded-2xl mb-3 shadow-soft overflow-hidden transition-all"
+      [id]="'ex-' + exercise.id"
+      class="bg-white border rounded-2xl mb-3 shadow-soft overflow-hidden transition-all scroll-mt-20"
       [class.border-[#16A34A]]="isDone()"
       [class.bg-[#F0FDF4]/30]="isDone()"
       [class.border-[#E5E7EB]]="!isDone()">
@@ -76,7 +76,7 @@ import { WorkoutProgressService } from '../../services/workout-progress.service'
           <!-- Info Button (opens exercise page) -->
           <a 
             [routerLink]="['/exercise', exercise.id]" 
-            [queryParams]="{ dayId: dayId }"
+            [queryParams]="{ dayId: dayId, week: weekNo, from: 'workout' }"
             class="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-[#6B7280] hover:text-[#111827] hover:bg-neutral-100 border border-[#E5E7EB] active:scale-95 transition-all"
             title="شرح التمرين"
             aria-label="شرح التمرين">
@@ -250,7 +250,7 @@ export class ExerciseCardLoggerComponent implements OnInit {
   @Output() changed = new EventEmitter<void>();
 
   private workoutLog = inject(WorkoutLogService);
-  private timer = inject(TimerService);
+  private route = inject(ActivatedRoute);
   private progressService = inject(WorkoutProgressService);
 
   public isExpanded = signal<boolean>(false);
@@ -268,6 +268,10 @@ export class ExerciseCardLoggerComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadData();
+    const scrollEx = this.route.snapshot.queryParamMap.get('scrollEx');
+    if (scrollEx && scrollEx === this.exercise.id) {
+      this.isExpanded.set(true);
+    }
   }
 
   get exerciseName(): string {
@@ -343,10 +347,6 @@ export class ExerciseCardLoggerComponent implements OnInit {
       current[idx] = { ...current[idx], done: nextDone };
       this.sets.set(current);
       this.saveSets();
-
-      if (nextDone) {
-        this.timer.startTimer(this.restSec, this.exerciseName);
-      }
     }
   }
 

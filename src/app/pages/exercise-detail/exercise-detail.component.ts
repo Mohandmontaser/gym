@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { CommonModule, Location } from '@angular/common';
+import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { ProgramService } from '../../services/program.service';
 import { WorkoutLogService } from '../../services/workout-log.service';
 import { Exercise, SetLog } from '../../models';
@@ -15,14 +15,15 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
       
       <!-- Back Button Header -->
       <div class="flex items-center gap-2 mb-4">
-        <a 
-          routerLink="/exercises" 
-          class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white border border-[#E5E7EB] text-[#111827] active:scale-95 transition-all shadow-soft"
-          aria-label="الرجوع للتمارين">
+        <button 
+          type="button"
+          (click)="goBack()" 
+          class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white border border-[#E5E7EB] text-[#111827] hover:bg-neutral-50 active:scale-95 transition-all shadow-soft cursor-pointer"
+          aria-label="الرجوع">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
-        </a>
+        </button>
         <h1 class="text-lg font-black text-[#111827] truncate">
           {{ name }}
         </h1>
@@ -278,6 +279,8 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 })
 export class ExerciseDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private location = inject(Location);
   private programService = inject(ProgramService);
   private workoutLog = inject(WorkoutLogService);
   private sanitizer = inject(DomSanitizer);
@@ -293,6 +296,28 @@ export class ExerciseDetailComponent implements OnInit {
       this.exercise = this.programService.getExerciseById(id);
       if (this.exercise) {
         this.loadHistory();
+      }
+    }
+  }
+
+  public goBack(): void {
+    const from = this.route.snapshot.queryParamMap.get('from');
+    const dayId = this.route.snapshot.queryParamMap.get('dayId');
+    const week = this.route.snapshot.queryParamMap.get('week');
+
+    if (from === 'workout' || dayId) {
+      this.router.navigate(['/workout'], {
+        queryParams: {
+          dayId: dayId || undefined,
+          week: week || undefined,
+          scrollEx: this.exercise?.id || undefined
+        }
+      });
+    } else {
+      if (typeof window !== 'undefined' && window.history.length > 1) {
+        this.location.back();
+      } else {
+        this.router.navigate(['/exercises']);
       }
     }
   }

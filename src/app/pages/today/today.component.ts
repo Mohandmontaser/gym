@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal, computed, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { ProgramService } from '../../services/program.service';
 import { WorkoutLogService } from '../../services/workout-log.service';
 import { WorkoutProgressService, DayProgress, WeekProgress } from '../../services/workout-progress.service';
@@ -105,7 +105,7 @@ interface DayItem {
       </div>
 
       <!-- 2. DAY SELECTOR (Horizontally scrollable strip of 7 cards with snap scrolling) -->
-      <div class="mb-4 -mx-4 px-4 overflow-x-auto scrollbar-none snap-x snap-mandatory flex gap-2 py-1">
+      <div id="days-strip-container" class="mb-4 -mx-4 px-4 overflow-x-auto scrollbar-none snap-x snap-mandatory flex gap-2 py-1">
         @for (d of daysList; track d.id) {
           @let dp = getDayProgressById(d.id);
           <button 
@@ -339,6 +339,8 @@ export class TodayComponent implements OnInit, AfterViewInit {
   private programService = inject(ProgramService);
   private workoutLog = inject(WorkoutLogService);
   private progressService = inject(WorkoutProgressService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   public readonly weeksList: WeekTab[] = [
     { weekNo: 1, ordinal: 'الأول' },
@@ -367,25 +369,96 @@ export class TodayComponent implements OnInit, AfterViewInit {
   public readonly allDays = this.programService.getAllProgramDays();
 
   ngOnInit(): void {
-    this.selectedWeek.set(1);
-    this.workoutLog.setWeek(1);
+    const queryParamMap = this.route.snapshot.queryParamMap;
+    const paramDayId = queryParamMap.get('dayId');
+    const paramWeek = queryParamMap.get('week');
 
-    // Auto-select Week 1 and the first day that is not finished yet
-    const unfinishedDay = this.allDays.find(d => {
-      if (d.id === 'day-4') return false;
-      const dp = this.getDayProgress(d);
-      return !dp || !dp.isDone;
-    });
-
-    if (unfinishedDay) {
-      this.currentDayId.set(unfinishedDay.id);
+    if (paramWeek) {
+      const w = Number(paramWeek);
+      if (w >= 1 && w <= 4) {
+        this.selectedWeek.set(w);
+        this.workoutLog.setWeek(w);
+      }
     } else {
-      this.currentDayId.set('day-1');
+      this.selectedWeek.set(this.workoutLog.selectedWeek());
     }
+
+    if (paramDayId) {
+      this.currentDayId.set(paramDayId);
+      this.workoutLog.setSelectedDay(paramDayId);
+    } else if (this.workoutLog.selectedDayId()) {
+      this.currentDayId.set(this.workoutLog.selectedDayId()!);
+    } else {
+      // Auto-select Week 1 and the first day that is not finished yet
+      const unfinishedDay = this.allDays.find(d => {
+        if (d.id === 'day-4') return false;
+        const dp = this.getDayProgress(d);
+        return !dp || !dp.isDone;
+      });
+
+      const defaultDay = unfinishedDay ? unfinishedDay.id : 'day-1';
+      this.currentDayId.set(defaultDay);
+      this.workoutLog.setSelectedDay(defaultDay);
+    }
+
+    // Subscribe to queryParamMap changes for in-app navigation/back-forward transitions
+    this.route.queryParamMap.subscribe(params => {
+      const qDayId = params.get('dayId');
+      const qWeek = params.get('week');
+      const scrollEx = params.get('scrollEx');
+
+      if (qWeek) {
+        const w = Number(qWeek);
+        if (w >= 1 && w <= 4 && w !== this.selectedWeek()) {
+          this.selectedWeek.set(w);
+          this.workoutLog.setWeek(w);
+          this.refreshKey.update(v => v + 1);
+        }
+      }
+
+      if (qDayId && qDayId !== this.currentDayId()) {
+        this.currentDayId.set(qDayId);
+        this.workoutLog.setSelectedDay(qDayId);
+        this.refreshKey.update(v => v + 1);
+        this.scrollToSelectedDay(qDayId);
+      }
+
+      if (scrollEx && typeof document !== 'undefined') {
+        this.scrollToExerciseCard(scrollEx);
+      }
+    });
   }
 
   ngAfterViewInit(): void {
     this.scrollToSelectedDay(this.currentDayId());
+
+    const scrollEx = this.route.snapshot.queryParamMap.get('scrollEx');
+    if (scrollEx && typeof document !== 'undefined') {
+      this.scrollToExerciseCard(scrollEx);
+    }
+  }
+
+  private scrollToExerciseCard(exerciseId: string): void {
+    if (typeof document === 'undefined') return;
+
+    setTimeout(() => {
+      const el = document.getElementById('ex-' + exerciseId);
+      if (el) {
+        const headerOffset = 65;
+        const elementPosition = el.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+        window.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: 'smooth'
+        });
+
+        el.classList.add('ring-2', 'ring-[#F26B1D]', 'ring-offset-2');
+        setTimeout(() => {
+          el.classList.remove('ring-2', 'ring-[#F26B1D]', 'ring-offset-2');
+        }, 1800);
+      }
+    }, 150);
   }
 
   public selectWeek(w: number): void {
@@ -397,6 +470,7 @@ export class TodayComponent implements OnInit, AfterViewInit {
 
   public selectDay(dayId: string): void {
     this.currentDayId.set(dayId);
+    this.workoutLog.setSelectedDay(dayId);
     this.refreshKey.update(v => v + 1);
     this.scrollToSelectedDay(dayId);
   }
@@ -404,9 +478,16 @@ export class TodayComponent implements OnInit, AfterViewInit {
   private scrollToSelectedDay(dayId: string): void {
     if (typeof document !== 'undefined') {
       setTimeout(() => {
-        const el = document.getElementById('day-pill-' + dayId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        const container = document.getElementById('days-strip-container');
+        const pill = document.getElementById('day-pill-' + dayId);
+        if (container && pill) {
+          const pillOffset = pill.offsetLeft;
+          const pillWidth = pill.offsetWidth;
+          const containerWidth = container.offsetWidth;
+          container.scrollTo({
+            left: pillOffset - (containerWidth / 2) + (pillWidth / 2),
+            behavior: 'smooth'
+          });
         }
       }, 50);
     }

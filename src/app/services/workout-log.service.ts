@@ -13,6 +13,7 @@ export class WorkoutLogService {
 
   public currentMonth = signal<MonthData>(this.loadOrCreateInitialMonth());
   public selectedWeek = signal<number>(1); // 1, 2, 3, or 4
+  public selectedDayId = signal<string | null>(null);
   public archivedMonths = signal<MonthData[]>([]);
 
   public isCurrentWeekDeload = computed(() => {
@@ -53,6 +54,12 @@ export class WorkoutLogService {
   public setWeek(weekNo: number): void {
     if (weekNo >= 1 && weekNo <= 4) {
       this.selectedWeek.set(weekNo);
+    }
+  }
+
+  public setSelectedDay(dayId: string): void {
+    if (dayId) {
+      this.selectedDayId.set(dayId);
     }
   }
 
