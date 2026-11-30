@@ -1,0 +1,18 @@
+<div class="min-h-screen bg-[#F0F0EB] flex justify-center selection:bg-[#F26B1D] selection:text-white" dir="rtl">
+  <!-- Centered App Frame (Mobile-first, max-w-[480px] on desktop) -->
+  <div class="w-full max-w-[480px] min-h-screen bg-[#FAFAF7] text-[#111827] flex flex-col relative md:border-x md:border-[#E5E7EB] md:shadow-sm">
+    <!-- Header -->
+    <app-header />
+
+    <!-- Main Content Area -->
+    <main class="flex-1 pb-24 pt-14 overscroll-contain">
+      <router-outlet />
+    </main>
+
+    <!-- Sticky Mini Rest Timer Bar -->
+    <app-rest-timer-bar />
+
+    <!-- Bottom Tab Navigation Bar (3 tabs: التمرين · التمارين · الأكل) -->
+    <app-bottom-nav />
+  </div>
+</div>

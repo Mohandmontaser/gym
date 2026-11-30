@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>IronLog PPL — متتبع التمارين</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAFAF7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="IronLog PPL">
+  <meta name="description" content="متتبع تمارين Push/Pull/Legs الرياضي باللغة العربية مع دليل التكنيك والتغذية">
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <script>
+    // Invalidate stale caches and ensure updated Service Worker
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      if ('caches' in window) {
+        caches.keys().then(keys => {
+          for (const k of keys) {
+            if (k === 'ironlog-v1-cache' || k === 'ironlog-v2-cache') caches.delete(k);
+          }
+        });
+      }
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').then(reg => {
+          reg.update();
+        }).catch(err => {
+          console.log('ServiceWorker registration failed: ', err);
+        });
+      });
+    }
+  </script>
+</head>
+<body class="bg-[#FAFAF7] text-[#111827] min-h-screen overscroll-contain selection:bg-[#F26B1D] selection:text-white">
+  <app-root></app-root>
+</body>
+</html>
