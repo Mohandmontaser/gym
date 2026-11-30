@@ -43,10 +43,11 @@
 * **Image Assets**:
   - Mapped to `free-exercise-db` entries:
     - `incline-barbell-press` -> `Barbell_Incline_Bench_Press_-_Medium_Grip`
-    - `decline-cable-press` -> `Cable_Chest_Press`
+    - `decline-cable-press` -> `Cable_Iron_Cross` (Standing High-to-Low Decline Cable Press / Crossover, with standing posture, pulleys set high, pressing downward to the lower chest)
     - `t-bar-row` -> `T-Bar_Row_with_Handle`
     - `db-triceps-kickback` -> `Tricep_Dumbbell_Kickback`
   - Downloaded `0.jpg` (start position) and `1.jpg` (peak contraction) for each exercise.
+  - Aligned Arabic steps and form cues for `decline-cable-press` to the standing high-to-low execution matching both the updated photos and the instructional video.
   - Image verification script (`npm run check:images`) reports 110/110 images valid (0 missing, 0 fallbacks).
 
 ---

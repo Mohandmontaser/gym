@@ -136,8 +136,8 @@ export const EXERCISE_IMAGE_MAP: Record<string, ExerciseImageMapping> = {
     images: ['/images/exercises/incline-barbell-press/0.jpg', '/images/exercises/incline-barbell-press/1.jpg']
   },
   'decline-cable-press': {
-    dbId: 'Cable_Chest_Press',
-    name: 'Cable Chest Press',
+    dbId: 'Cable_Iron_Cross',
+    name: 'Standing High-to-Low Decline Cable Press',
     images: ['/images/exercises/decline-cable-press/0.jpg', '/images/exercises/decline-cable-press/1.jpg']
   },
   'cable-lateral-raise': {

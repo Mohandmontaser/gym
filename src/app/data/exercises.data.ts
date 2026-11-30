@@ -1392,46 +1392,46 @@ export const EXERCISES_DATA: Exercise[] = [
     isCompound: true,
     steps: {
       en: [
-        'Set an adjustable bench to a slight decline (15-30 degrees) centered between two cable stacks with pulleys set low.',
-        'Grasp the handles, secure your legs in the decline pads, and lie firmly back on the bench.',
-        'Start with elbows bent at your sides below chest level and handles near lower chest.',
-        'Press the handles forward and slightly downward until arms are extended without locking elbows.',
-        'Control the return over 2-3 seconds, feeling a full stretch across the lower pecs.'
+        'Set the cable pulleys to the highest position (above head height) on both sides and attach D-handles.',
+        'Grasp both handles, stand firmly in the center, and take a step forward into a staggered stance to establish stable balance.',
+        'Lean your torso slightly forward with your chest proud, core braced, and a soft fixed bend in your elbows.',
+        'Press and sweep the handles downward and inward toward your lower chest and pelvis until hands meet, squeezing the lower pecs forcefully.',
+        'Control the return back upward over 2-3 seconds, allowing a deep, controlled stretch across the lower chest before the next repetition.'
       ],
       ar: [
-        'اضبط البنش على ميل سفلي خفيف (15 لـ 30 درجة) بين الكابلين، والبكر واطية ورا راسك.',
-        'امسك المقبضين وثبّت رجلك في المساند وضهرك على البنش.',
-        'ابدأ والكوع مثني على جنب أسفل صدرك والمقبضين عند الصدر.',
-        'ادفع المقبضين لقدام وشوية لتحت لحد ما تفرد دراعك من غير تقفيل عنيف للكوع.',
-        'ارجع ببطء في 2 لـ 3 ثواني وحس بمط الصدر.'
+        'اضبط بكرات جهاز الكابل على أعلى مستوى (فوق مستوى راسك)، وركّب مقابض الـ D-handles.',
+        'قف في منتصف الجهاز، وامسك المقبضين وخد خطوة للأمام في وضعية تباعد القدمين لتثبيت جسمك وتوفير الشد.',
+        'ميّل جذعك للأمام بزاوية خفيفة، مع فرد الصدر وشد عضلات البطن وثني بسيط وثابت في الكوع.',
+        'ادفع المقابض لأسفل وللداخل باتجاه أسفل البطن/الحوض حتى تتقارب إيديك وتعصر أسفل الصدر بقوة.',
+        'ارجع ببطء وتحكم في 2 لـ 3 ثواني لمستوى البداية مع مقاومة الوزن وإحساس بتمدد كامل لعضلات الصدر السفلية.'
       ]
     },
     cues: {
       en: [
-        'Squeeze the lower chest at full contraction',
-        'Keep shoulder blades retracted and depressed away from ears',
-        'Use lighter weight than standard barbell decline for strict control'
+        'Drive hands downward and inward toward the lower sternum/hips',
+        'Hold and squeeze the lower pecs for a full second at peak contraction',
+        'Maintain a steady forward torso lean without swinging your body'
       ],
       ar: [
-        'اعصر أسفل الصدر في آخر الحركة.',
-        'خلي كتفك ثابت لورا ومش مرفوع لودنك.',
-        'استخدم وزن أخف من البنش العادي.'
+        'ادفع المقابض لأسفل وللداخل باتجاه عظام الحوض/أسفل الصدر.',
+        'اثبت واعصر أسفل الصدر ثانية كاملة في أقصى نقطة انقباض.',
+        'حافظ على ثبات زاوية ميل الجذع وتجنب المرجحة أو استخدام قوة الاندفاع.'
       ]
     },
     mistakes: {
       en: [
-        'Shrugging shoulders up toward ears',
-        'Violently locking out elbows at the top',
-        'Rushing the eccentric lowering phase'
+        'Swinging the body and using momentum to push the cables down',
+        'Violently locking out elbows at the bottom position',
+        'Shrugging shoulders up toward ears instead of keeping them depressed'
       ],
       ar: [
-        'رفع الكتف ناحية الودن',
-        'فرد الكوع بقوة وقفل المفصل',
-        'سرعة النزول وإهمال التحكم السلبي'
+        'المرجحة واستخدام قوة اندفاع الجسم للدفع لأسفل بدل عضلات الصدر',
+        'فرد وقفل مفصل الكوع بعنف في نهاية الحركة',
+        'رفع الكتف ناحية الودن بدل تثبيت لوحي الكتف لأسفل'
       ]
     },
     alternatives: {
-      easier: { name: 'كروس أوفر من فوق لتحت واقف (High-to-Low Cable Crossover Press)' },
+      easier: { name: 'كروس أوفر كابل خفيف (Light Cable Crossover)' },
       harder: { name: 'بنش سفلي بالدمبل (Decline Dumbbell Press)' }
     },
     image: '/images/exercises/decline-cable-press/0.jpg',
